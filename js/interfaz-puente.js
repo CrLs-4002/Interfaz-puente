@@ -136,7 +136,7 @@ class InterfazPuente {
         { id: "banco_destino", termino_bancario: "Banco de destino", traduccion_simple: "¿En qué banco está la cuenta de la otra persona?", explicacion: "Es la institución donde la otra persona tiene su dinero." },
         { id: "monto", termino_bancario: "Monto", traduccion_simple: "¿Cuánto dinero quieres enviar?", explicacion: "Es la cantidad en pesos que vas a transferir." },
         { id: "glosa", termino_bancario: "Mensaje", traduccion_simple: "Mensaje para la otra persona (opcional)", explicacion: "Es un texto voluntario para explicar el motivo del pago." },
-        { id: "saldo_disponible", termino_bancario: "Saldo disponible", traduccion_simple: "Dinero que tienes listo para usar", explicacion: "Es el dinero real que puedes gastar o transferir hoy." },
+        { id: "saldo_disponible", termino_bancario: "Resumen del menú principal", traduccion_simple: "Lo que ves en tu pantalla de inicio", explicacion: "Estás en el menú principal de tu CuentaRUT. Arriba ves tu dinero disponible ($350.000), el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo \"Quiero transferir dinero\" que está debajo de tu saldo." },
         { id: "autorizar_clave_dinamica", termino_bancario: "Autorizar con clave dinámica", traduccion_simple: "Confirmar con código de seguridad", explicacion: "Es un código de 6 números para confirmar que eres tú." },
         { id: "comprobante", termino_bancario: "Comprobante", traduccion_simple: "Recibo que demuestra que el dinero fue enviado", explicacion: "Es el documento que respalda la transferencia." }
       ];
@@ -1310,24 +1310,78 @@ class InterfazPuente {
     }
   }
 
-  showTermExplanation(termId) {
-    const item = this.glossary.find(g => g.id === termId);
-    if (!item || !this.termModalOverlay) return;
+  buildHomeSummaryHelp() {
+    const app = window.appRouter;
+    const isHidden = Boolean(app && app.isBalanceHidden);
+    const rawBalance = (app && app.user && typeof app.user.balance === 'number') ? app.user.balance : 350000;
+    const formattedBalance = (app && app.formatCLP)
+      ? app.formatCLP(rawBalance)
+      : '$' + Math.round(rawBalance).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const speechBalance = (app && app.formatCLPForSpeech)
+      ? app.formatCLPForSpeech(rawBalance)
+      : `${formattedBalance.replace('$', '')} pesos`;
 
-    // Registrar uso de ayuda en facilitador
-    if (window.facilitatorPanel) {
-      window.facilitatorPanel.recordMetric('help');
-    }
+    const balanceVisual = isHidden
+      ? 'tu dinero disponible (actualmente oculto)'
+      : `tu dinero disponible (${formattedBalance})`;
+    const balanceSpeech = isHidden
+      ? 'tu dinero disponible, que actualmente está oculto'
+      : `tu dinero disponible de ${speechBalance}`;
+
+    const endingInstructionVisual = 'Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo "Quiero transferir dinero" que está debajo de tu saldo.';
+    const endingInstructionSpeech = 'Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo Quiero transferir dinero que está debajo de tu saldo.';
+
+    return {
+      title: 'Resumen del menú principal',
+      subtitle: 'Lo que ves en tu pantalla de inicio',
+      meaning: `Estás en el menú principal de tu CuentaRUT. Arriba ves ${balanceVisual}, el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. ${endingInstructionVisual}`,
+      speech: `Estás en el menú principal de tu CuentaRUT. Arriba ves ${balanceSpeech}, el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. ${endingInstructionSpeech}`,
+      example: ''
+    };
+  }
+
+  showTermExplanation(termId) {
+    if (!this.termModalOverlay) return;
 
     const titleEl = document.getElementById('termModalTitle');
     const subtitleEl = document.getElementById('termModalSubtitle');
     const meaningEl = document.getElementById('termModalMeaning');
     const exampleEl = document.getElementById('termModalExample');
 
+    if (termId === 'saldo_disponible') {
+      if (window.facilitatorPanel) {
+        window.facilitatorPanel.recordMetric('help', 'resumen_menu_principal');
+      }
+      const homeHelp = this.buildHomeSummaryHelp();
+      if (titleEl) titleEl.textContent = homeHelp.title;
+      if (subtitleEl) subtitleEl.textContent = homeHelp.subtitle;
+      if (meaningEl) meaningEl.textContent = homeHelp.meaning;
+      if (exampleEl) {
+        exampleEl.textContent = homeHelp.example;
+        exampleEl.style.display = homeHelp.example ? 'block' : 'none';
+      }
+      this.termModalOverlay.classList.add('active');
+      if (window.puenteSpeech) {
+        window.puenteSpeech.speak(homeHelp.speech);
+      }
+      return;
+    }
+
+    const item = this.glossary.find(g => g.id === termId);
+    if (!item) return;
+
+    // Registrar uso de ayuda en facilitador
+    if (window.facilitatorPanel) {
+      window.facilitatorPanel.recordMetric('help');
+    }
+
     if (titleEl) titleEl.textContent = item.termino_bancario;
     if (subtitleEl) subtitleEl.textContent = item.traduccion_simple;
     if (meaningEl) meaningEl.textContent = item.explicacion;
-    if (exampleEl) exampleEl.textContent = item.ejemplo || '';
+    if (exampleEl) {
+      exampleEl.textContent = item.ejemplo || '';
+      exampleEl.style.display = item.ejemplo ? 'block' : 'none';
+    }
 
     this.termModalOverlay.classList.add('active');
 

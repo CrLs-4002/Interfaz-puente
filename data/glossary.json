@@ -76,11 +76,11 @@
     },
     {
       "id": "saldo_disponible",
-      "termino_bancario": "Saldo disponible",
-      "traduccion_simple": "Dinero que tienes listo para usar",
-      "pregunta_guia": "¿Cuánta plata tienes en tu cuenta en este momento?",
-      "explicacion": "Es el dinero real que puedes gastar o transferir hoy mismo, sin retenciones.",
-      "ejemplo": "Tu saldo disponible actual es de $350.000."
+      "termino_bancario": "Resumen del menú principal",
+      "traduccion_simple": "Lo que ves en tu pantalla de inicio",
+      "pregunta_guia": "¿Qué hay en esta pantalla y cómo puedo transferir?",
+      "explicacion": "Estás en el menú principal de tu CuentaRUT. Arriba ves tu dinero disponible ($350.000), el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo \"Quiero transferir dinero\" que está debajo de tu saldo.",
+      "ejemplo": ""
     },
     {
       "id": "autorizar_clave_dinamica",
