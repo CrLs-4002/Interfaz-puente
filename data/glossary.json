@@ -5,98 +5,98 @@
     {
       "id": "transferencia_terceros",
       "termino_bancario": "Transferencia a terceros",
-      "traduccion_simple": "Enviar dinero a otra persona",
-      "pregunta_guia": "¿A quién deseas pasarle dinero hoy?",
-      "explicacion": "Significa mover dinero de tu CuentaRUT a la cuenta de otra persona, ya sea un familiar, amigo o conocido.",
-      "ejemplo": "Por ejemplo: pasarle $50.000 a tu amiga Rosa Pérez."
+      "traduccion_simple": "Mandar plata a otra persona",
+      "pregunta_guia": "¿A quién le vas a pasar plata hoy?",
+      "explicacion": "Es pasarle plata desde tu CuentaRUT a la cuenta de otra persona, ya sea un familiar, amigo o conocido.",
+      "ejemplo": "Por ejemplo: mandarle $50.000 a tu amiga Rosa Pérez."
     },
     {
       "id": "destinatario",
       "termino_bancario": "Destinatario",
-      "traduccion_simple": "¿A quién le quieres enviar el dinero?",
-      "pregunta_guia": "¿Quién es la persona que recibirá tu dinero?",
-      "explicacion": "Es el nombre y datos de la persona que va a recibir tu dinero.",
-      "ejemplo": "Ejemplo: Rosa Pérez."
+      "traduccion_simple": "¿A quién le quieres mandar plata?",
+      "pregunta_guia": "¿Quién va a recibir tu plata?",
+      "explicacion": "Son el nombre y los datos de la persona a la que le va a llegar la plata.",
+      "ejemplo": "Por ejemplo: Rosa Pérez."
     },
     {
       "id": "inscribir_destinatario",
       "termino_bancario": "Inscribir destinatario",
-      "traduccion_simple": "Guardar los datos de una persona nueva",
-      "pregunta_guia": "¿Quieres guardar a esta persona para no volver a escribir sus datos?",
-      "explicacion": "Es como anotar el nombre y cuenta de alguien en tu libreta telefónica, para que la próxima vez sea más rápido.",
-      "ejemplo": "Anotar el RUT y cuenta de Rosa por primera vez."
+      "traduccion_simple": "Guardar los datos de alguien nuevo",
+      "pregunta_guia": "¿Quieres dejar guardada a esta persona para no anotar todo de nuevo?",
+      "explicacion": "Es como anotar el nombre y la cuenta de alguien en tu libreta de contactos, para que la próxima vez sea llegar y mandar.",
+      "ejemplo": "Anotar el RUT y la cuenta de Rosa por primera vez."
     },
     {
       "id": "cuenta_cargo",
       "termino_bancario": "Cuenta de cargo",
-      "traduccion_simple": "¿De qué cuenta sale tu dinero?",
-      "pregunta_guia": "¿De dónde sacaremos el dinero para enviar?",
-      "explicacion": "Es tu propia cuenta bancaria desde donde se descuenta el monto que vas a transferir.",
-      "ejemplo": "Tu CuentaRUT donde tienes tus $350.000 disponibles."
+      "traduccion_simple": "¿De qué cuenta sale tu plata?",
+      "pregunta_guia": "¿De dónde sacamos la plata que vas a mandar?",
+      "explicacion": "Es tu propia cuenta del banco desde donde se descuenta la plata que vas a transferir.",
+      "ejemplo": "Tu CuentaRUT donde tienes tus $350.000 listos para usar."
     },
     {
       "id": "cuenta_destino",
       "termino_bancario": "Cuenta de destino",
-      "traduccion_simple": "¿Dónde llegará el dinero?",
-      "pregunta_guia": "¿A qué número de cuenta de la otra persona enviamos la plata?",
-      "explicacion": "Es la cuenta bancaria de la persona que recibirá tu transferencia.",
+      "traduccion_simple": "¿A qué cuenta llega la plata?",
+      "pregunta_guia": "¿A qué número de cuenta de la otra persona le mandamos la plata?",
+      "explicacion": "Es la cuenta de banco de la persona que va a recibir tu plata.",
       "ejemplo": "La Cuenta Corriente de Rosa Pérez."
     },
     {
       "id": "tipo_cuenta",
       "termino_bancario": "Tipo de cuenta (CuentaRUT, Cuenta Vista, Cuenta Corriente)",
       "traduccion_simple": "¿Qué clase de cuenta tiene esa persona?",
-      "pregunta_guia": "¿Qué tipo de cuenta bancaria te dio la persona?",
-      "explicacion": "Los bancos tienen distintos tipos de cuentas: CuentaRUT (la más común de BancoEstado), Cuenta Vista o Cuenta Corriente.",
-      "ejemplo": "Rosa tiene Cuenta Corriente en Banco de Chile."
+      "pregunta_guia": "¿Qué tipo de cuenta te dio la persona?",
+      "explicacion": "En los bancos hay distintos tipos de cuentas: CuentaRUT (la más común de BancoEstado), Cuenta Vista o Cuenta Corriente.",
+      "ejemplo": "Rosa tiene Cuenta Corriente en el Banco de Chile."
     },
     {
       "id": "banco_destino",
       "termino_bancario": "Banco de destino",
-      "traduccion_simple": "¿En qué banco está la cuenta de la otra persona?",
-      "pregunta_guia": "¿En qué institución bancaria tiene su cuenta la otra persona?",
-      "explicacion": "Es la institución donde la otra persona tiene su dinero guardado.",
+      "traduccion_simple": "¿En qué banco tiene su cuenta?",
+      "pregunta_guia": "¿En qué banco guarda su plata la otra persona?",
+      "explicacion": "Es el banco donde la otra persona tiene su cuenta para recibir la plata.",
       "ejemplo": "BancoEstado, Banco de Chile, BCI, Santander, etc."
     },
     {
       "id": "monto",
       "termino_bancario": "Monto",
-      "traduccion_simple": "¿Cuánto dinero quieres enviar?",
-      "pregunta_guia": "¿Qué cantidad exacta en pesos vas a transferir?",
-      "explicacion": "Es la cifra en pesos chilenos que deseas enviar a la otra persona.",
+      "traduccion_simple": "¿Cuánta plata quieres mandar?",
+      "pregunta_guia": "¿Cuántos pesos vas a transferir?",
+      "explicacion": "Es la cantidad exacta en pesos que le vas a mandar a la otra persona.",
       "ejemplo": "Por ejemplo: $50.000 (cincuenta mil pesos)."
     },
     {
       "id": "glosa",
       "termino_bancario": "Mensaje",
-      "traduccion_simple": "Mensaje para la otra persona (opcional)",
-      "pregunta_guia": "¿Quieres dejarle un mensaje o recordatorio sobre este pago?",
-      "explicacion": "Es un texto breve y voluntario para explicar el motivo del pago.",
-      "ejemplo": "Por ejemplo: 'Regalo cumpleaños' o 'Pago del almuerzo'."
+      "traduccion_simple": "Mensajito para la otra persona (opcional)",
+      "pregunta_guia": "¿Quieres dejarle un mensajito para que sepa por qué le mandas?",
+      "explicacion": "Es un texto corto y opcional por si quieres explicar de qué es la plata. Si no quieres, lo dejas en blanco.",
+      "ejemplo": "Por ejemplo: 'Regalo de cumpleaños' o 'La cuota del almuerzo'."
     },
     {
       "id": "saldo_disponible",
-      "termino_bancario": "Resumen del menú principal",
-      "traduccion_simple": "Lo que ves en tu pantalla de inicio",
-      "pregunta_guia": "¿Qué hay en esta pantalla y cómo puedo transferir?",
-      "explicacion": "Estás en el menú principal de tu CuentaRUT. Arriba ves tu dinero disponible ($350.000), el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo \"Quiero transferir dinero\" que está debajo de tu saldo.",
+      "termino_bancario": "Resumen de la pantalla principal",
+      "traduccion_simple": "Lo que ves aquí al entrar",
+      "pregunta_guia": "¿Qué hay en esta pantalla y cómo mando plata con ayuda?",
+      "explicacion": "Estás en la pantalla principal de tu CuentaRUT. Arriba ves tu plata disponible ($350.000), el botón del ojo para taparla o mostrarla, y las opciones Movimientos y Cartolas. Más abajito están tus tarjetas, tu ahorro, pagos, recargas y el menú de abajo. Si quieres mandar plata con ayuda paso a paso, toca el botón naranjo \"Quiero transferir dinero\" que está justo debajo de tu saldo.",
       "ejemplo": ""
     },
     {
       "id": "autorizar_clave_dinamica",
       "termino_bancario": "Autorizar con clave dinámica",
-      "traduccion_simple": "Confirmar con código de seguridad",
-      "pregunta_guia": "¿Confirmas el envío con tu código de seguridad BE Pass?",
-      "explicacion": "Es un candado de seguridad: un código de 6 números que solo tú conoces para asegurar que nadie envíe dinero por ti.",
-      "ejemplo": "Puedes ingresar cualquier clave de 6 números para autorizar."
+      "traduccion_simple": "Confirmar con tu clave secreta",
+      "pregunta_guia": "¿Confirmamos el envío con tu clave de 6 números?",
+      "explicacion": "Es como ponerle llave a la puerta: un código de 6 números que solo tú conoces para que nadie mande plata sin tu permiso.",
+      "ejemplo": "Aquí puedes anotar cualquier clave de 6 números para probar."
     },
     {
       "id": "comprobante",
       "termino_bancario": "Comprobante",
-      "traduccion_simple": "Recibo que demuestra que el dinero fue enviado",
-      "pregunta_guia": "¿Deseas ver o guardar el recibo de tu transferencia?",
-      "explicacion": "Es como la boleta de una compra: el respaldo oficial que demuestra la hora, el monto y a quién le enviaste el dinero.",
-      "ejemplo": "Puedes guardarlo o mostrárselo a Rosa si te lo pide."
+      "traduccion_simple": "Recibo de que la plata ya se mandó",
+      "pregunta_guia": "¿Quieres ver o mandar el recibo de tu transferencia?",
+      "explicacion": "Es como la boleta cuando compras algo: el papelito digital que muestra la hora, cuánta plata mandaste y a quién.",
+      "ejemplo": "Lo puedes guardar o mandárselo por WhatsApp a Rosa."
     }
   ]
 }

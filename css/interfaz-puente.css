@@ -1652,4 +1652,55 @@ button.spotlight-active *,
   border-color: #FECACA;
 }
 
+/* ================= BOTÓN MODO AYUDA COMPLETO EN PANTALLA PRINCIPAL ================= */
+.btn-home-help-mode {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 8px rgba(13, 27, 62, 0.08);
+}
+
+.btn-home-help-mode:active {
+  transform: scale(0.98);
+}
+
+.btn-home-help-mode.is-active {
+  background: #ECFDF5;
+  border-color: #047857;
+  color: #064E3B;
+}
+
+.home-help-mode-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-help-mode-status {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 800;
+  background: #E2E8F0;
+  color: #334155;
+}
+
+.btn-home-help-mode.is-active .home-help-mode-status {
+  background: #047857;
+  color: #FFFFFF;
+}
+
 

@@ -393,7 +393,7 @@ class AppRouter {
         if (btnConfirmRutNext.hasAttribute('disabled')) return;
         const rutVal = newRecipientRutInput ? newRecipientRutInput.value.trim() : '';
         if (rutVal.length < 3) {
-          alert('Por favor ingresa un RUT válido con los números o el micrófono.');
+          alert('Escribe un RUT válido con los números o díctalo con el micrófono.');
           return;
         }
         if (window.interfazPuente) {

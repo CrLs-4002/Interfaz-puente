@@ -76,7 +76,7 @@ window.puenteToast = function (msg, ms) {{
   const el = document.getElementById('puenteToast');
   if (!el) return;
   const isUnavailable = !msg || msg.includes('disponible') || msg.includes('sección') || msg.includes('Sección') || msg.includes('Seccion');
-  const finalMsg = isUnavailable ? 'Seccion no disponible' : msg;
+  const finalMsg = isUnavailable ? 'Esta parte no está disponible todavía' : msg;
   el.innerHTML = `
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" style="flex-shrink:0;">
       <circle cx="12" cy="12" r="10"/>

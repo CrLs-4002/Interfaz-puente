@@ -127,18 +127,18 @@ class InterfazPuente {
       console.warn('Cargando glosario fallback integrado:', e);
       // Fallback integrado para garantizar funcionamiento 100% offline
       this.glossary = [
-        { id: "transferencia_terceros", termino_bancario: "Transferencia a terceros", traduccion_simple: "Enviar dinero a otra persona", explicacion: "Significa pasarle dinero desde tu cuenta a la de otra persona." },
-        { id: "destinatario", termino_bancario: "Destinatario", traduccion_simple: "¿A quién le quieres enviar el dinero?", explicacion: "Es la persona que recibirá tu dinero." },
-        { id: "inscribir_destinatario", termino_bancario: "Inscribir destinatario", traduccion_simple: "Guardar los datos de una persona nueva", explicacion: "Es guardar el RUT y cuenta de alguien para no tener que escribirlos de nuevo." },
-        { id: "cuenta_cargo", termino_bancario: "Cuenta de cargo", traduccion_simple: "¿De qué cuenta sale tu dinero?", explicacion: "Es tu propia CuentaRUT desde donde se descuenta el monto." },
-        { id: "cuenta_destino", termino_bancario: "Cuenta de destino", traduccion_simple: "Cuenta donde llegará el dinero", explicacion: "Es la cuenta bancaria de la persona a quien le transfieres." },
+        { id: "transferencia_terceros", termino_bancario: "Transferencia a terceros", traduccion_simple: "Mandar plata a otra persona", explicacion: "Es pasarle plata desde tu CuentaRUT a la cuenta de otra persona." },
+        { id: "destinatario", termino_bancario: "Destinatario", traduccion_simple: "¿A quién le quieres mandar plata?", explicacion: "Son el nombre y los datos de la persona que va a recibir tu plata." },
+        { id: "inscribir_destinatario", termino_bancario: "Inscribir destinatario", traduccion_simple: "Guardar los datos de alguien nuevo", explicacion: "Es como anotar el RUT y la cuenta de alguien en tu libreta de contactos para no escribirlos de nuevo." },
+        { id: "cuenta_cargo", termino_bancario: "Cuenta de cargo", traduccion_simple: "¿De qué cuenta sale tu plata?", explicacion: "Es tu propia CuentaRUT desde donde sale la plata que vas a mandar." },
+        { id: "cuenta_destino", termino_bancario: "Cuenta de destino", traduccion_simple: "¿A qué cuenta llega la plata?", explicacion: "Es la cuenta de banco de la persona que va a recibir tu plata." },
         { id: "tipo_cuenta", termino_bancario: "Tipo de cuenta (CuentaRUT, Cuenta Vista, Cuenta Corriente)", traduccion_simple: "¿Qué clase de cuenta tiene esa persona?", explicacion: "Las cuentas pueden ser CuentaRUT, Cuenta Vista o Cuenta Corriente." },
-        { id: "banco_destino", termino_bancario: "Banco de destino", traduccion_simple: "¿En qué banco está la cuenta de la otra persona?", explicacion: "Es la institución donde la otra persona tiene su dinero." },
-        { id: "monto", termino_bancario: "Monto", traduccion_simple: "¿Cuánto dinero quieres enviar?", explicacion: "Es la cantidad en pesos que vas a transferir." },
-        { id: "glosa", termino_bancario: "Mensaje", traduccion_simple: "Mensaje para la otra persona (opcional)", explicacion: "Es un texto voluntario para explicar el motivo del pago." },
-        { id: "saldo_disponible", termino_bancario: "Resumen del menú principal", traduccion_simple: "Lo que ves en tu pantalla de inicio", explicacion: "Estás en el menú principal de tu CuentaRUT. Arriba ves tu dinero disponible ($350.000), el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo \"Quiero transferir dinero\" que está debajo de tu saldo." },
-        { id: "autorizar_clave_dinamica", termino_bancario: "Autorizar con clave dinámica", traduccion_simple: "Confirmar con código de seguridad", explicacion: "Es un código de 6 números para confirmar que eres tú." },
-        { id: "comprobante", termino_bancario: "Comprobante", traduccion_simple: "Recibo que demuestra que el dinero fue enviado", explicacion: "Es el documento que respalda la transferencia." }
+        { id: "banco_destino", termino_bancario: "Banco de destino", traduccion_simple: "¿En qué banco tiene su cuenta?", explicacion: "Es el banco donde la otra persona guarda su plata." },
+        { id: "monto", termino_bancario: "Monto", traduccion_simple: "¿Cuánta plata quieres mandar?", explicacion: "Es la cantidad en pesos que vas a transferir." },
+        { id: "glosa", termino_bancario: "Mensaje", traduccion_simple: "Mensajito para la otra persona (opcional)", explicacion: "Es un texto corto y opcional por si quieres explicar de qué es la plata." },
+        { id: "saldo_disponible", termino_bancario: "Resumen de la pantalla principal", traduccion_simple: "Lo que ves aquí al entrar", explicacion: "Estás en la pantalla principal de tu CuentaRUT. Arriba ves tu plata disponible ($350.000), el botón del ojo para taparla o mostrarla, y las opciones Movimientos y Cartolas. Más abajito están tus tarjetas, tu ahorro, pagos, recargas y el menú de abajo. Si quieres mandar plata con ayuda paso a paso, toca el botón naranjo \"Quiero transferir dinero\" que está justo debajo de tu saldo." },
+        { id: "autorizar_clave_dinamica", termino_bancario: "Autorizar con clave dinámica", traduccion_simple: "Confirmar con tu clave secreta", explicacion: "Es un código de 6 números que solo tú conoces para confirmar que eres tú." },
+        { id: "comprobante", termino_bancario: "Comprobante", traduccion_simple: "Recibo de que la plata ya se mandó", explicacion: "Es la boleta digital que demuestra que ya mandaste la plata." }
       ];
     }
   }
@@ -909,8 +909,8 @@ class InterfazPuente {
         {
           target: '#btnQuickTransfer',
           title: 'Quiero transferir dinero',
-          message: 'Toca este botón verde para comenzar a transferir dinero.',
-          speech: 'Toca el botón verde Quiero transferir dinero para comenzar.',
+          message: 'Toca este botón naranjo para empezar a mandar plata paso a paso.',
+          speech: 'Toca el botón naranjo Quiero transferir dinero para empezar a mandar plata.',
           autoAdvanceOnSpeechEnd: false
         }
       ];
@@ -919,18 +919,18 @@ class InterfazPuente {
       return [
         {
           target: '#btnGoToNewRecipientScreen',
-          title: '¿Quieres transferirle a otra persona?',
-          message: 'Toca este botón si deseas transferirle a una persona que no esté en tu lista.',
-          speech: 'Si deseas transferirle a otra persona, toca el botón Otra persona arriba.',
+          title: '¿Le mandas plata a alguien nuevo?',
+          message: 'Toca este botón si le vas a mandar plata a alguien que no está en tu lista.',
+          speech: 'Si le quieres mandar plata a alguien nuevo, toca el botón Otra persona de arriba.',
           noBlur: true,
           autoAdvanceOnSpeechEnd: true,
           delayAfterSpeech: 2000
         },
         {
           target: '#paneRecipientSaved',
-          title: 'O elige una persona guardada',
-          message: 'Toca a alguna persona que ya tengas guardada aquí, o usa el buscador para encontrarla.',
-          speech: '... o toca a alguna persona que ya tengas guardada aquí.',
+          title: 'O elige a alguien guardado',
+          message: 'Toca a alguien que ya tengas guardado aquí abajo, o búscalo arriba.',
+          speech: '... o toca a alguien que ya tengas guardado aquí abajo.',
           noBlur: true,
           autoAdvanceOnSpeechEnd: false
         }
@@ -943,8 +943,8 @@ class InterfazPuente {
           {
             target: '#groupRecipientRut',
             title: 'Paso 1: RUT de la persona',
-            message: 'Escribe el RUT de la persona o toca el botón de al lado para dictar. Revisa que esté correcto y toca el botón Continuar.',
-            speech: 'Escribe el RUT de la persona o toca el botón de al lado para dictar. Revisa que esté correcto y toca el botón Continuar.',
+            message: 'Anota el RUT de la persona o toca el botón de al lado para dictarlo. Revisa que esté bien y toca Continuar.',
+            speech: 'Anota el RUT de la persona o toca el botón de al lado para dictarlo. Revisa que esté bien y toca Continuar.',
             noBlur: true,
             autoAdvanceOnSpeechEnd: false
           }
@@ -954,9 +954,9 @@ class InterfazPuente {
         return [
           {
             target: '#groupRecipientName',
-            title: 'Paso 1: Nombre y Apellido',
-            message: 'Anota el nombre y apellido de la persona a quien le enviarás dinero.',
-            speech: 'Paso 1: Escribe el nombre y apellido de la persona.',
+            title: 'Paso 1: Nombre y apellido',
+            message: 'Anota el nombre y apellido de la persona a la que le vas a mandar plata.',
+            speech: 'Paso 1: Anota el nombre y apellido de la persona.',
             noBlur: true,
             autoAdvanceOnSpeechEnd: false
           },
@@ -972,7 +972,7 @@ class InterfazPuente {
             target: '#groupRecipientType',
             title: 'Paso 3: Tipo de cuenta',
             message: 'Elige el tipo de cuenta: CuentaRut, Corriente, Vista o Ahorro.',
-            speech: 'Paso 3: Tipo de cuenta. Elige el tipo de cuenta.',
+            speech: 'Paso 3: Tipo de cuenta. Elige qué cuenta tiene.',
             noBlur: true,
             autoAdvanceOnSpeechEnd: false
           },
@@ -992,18 +992,18 @@ class InterfazPuente {
               const bankVal = (document.getElementById('newRecipientBank')?.value || '').trim();
               const typeVal = (document.getElementById('newRecipientType')?.value || '').trim();
               if (window.appRouter && window.appRouter._recipientConfirmed && nameVal && bankVal && typeVal) {
-                return `La persona es ${nameVal}, su banco es ${bankVal} y su tipo de cuenta es ${typeVal}. Si es correcto, toca el botón verde "Listo" para seguir.`;
+                return `La persona es ${nameVal}, su banco es ${bankVal} y su tipo de cuenta es ${typeVal}. Si está todo bien, toca el botón verde "Listo" para seguir.`;
               }
-              return 'Toca el botón verde Listo para revisar los datos antes de continuar.';
+              return 'Toca el botón verde Listo para revisar los datos antes de seguir.';
             })(),
             speech: (() => {
               const nameVal = (document.getElementById('newRecipientName')?.value || '').trim();
               const bankVal = (document.getElementById('newRecipientBank')?.value || '').trim();
               const typeVal = (document.getElementById('newRecipientType')?.value || '').trim();
               if (window.appRouter && window.appRouter._recipientConfirmed && nameVal && bankVal && typeVal) {
-                return `La persona es ${nameVal}, su banco es ${bankVal} y su tipo de cuenta es ${typeVal}, si es correcto toca el botón verde "Listo" para seguir.`;
+                return `La persona es ${nameVal}, su banco es ${bankVal} y su tipo de cuenta es ${typeVal}, si está todo bien toca el botón verde "Listo" para seguir.`;
               }
-              return 'Toca el botón verde Listo para revisar los datos antes de continuar.';
+              return 'Toca el botón verde Listo para revisar los datos antes de seguir.';
             })(),
             noBlur: true,
             autoAdvanceOnSpeechEnd: false
@@ -1014,16 +1014,16 @@ class InterfazPuente {
       return [
         {
           target: '#amountBox',
-          title: 'Paso 1: Ingresar el monto',
-          message: 'Toca donde está el 0 y escribe cuanto dinero quieres dar, tambien puedes dictar por voz tocando el botón verde a la derecha o elegir uno de los montos que aparecen abajo, recuerda que solo puedes transferir hasta $200.000.',
-          speech: 'Toca donde está el 0 y escribe cuánto dinero quieres dar, también puedes dictar por voz tocando el botón verde a la derecha o elegir uno de los montos que aparecen abajo, recuerda que solo puedes transferir hasta 200 mil pesos.',
+          title: 'Paso 1: ¿Cuánta plata mandas?',
+          message: 'Toca donde está el 0 y escribe cuánta plata quieres mandar. También la puedes dictar con el botón verde de al lado o elegir uno de los montos de abajo. Acuérdate que el máximo es $200.000.',
+          speech: 'Toca donde está el 0 y escribe cuánta plata quieres mandar. También la puedes dictar con el botón verde de al lado o elegir uno de los montos de abajo. Acuérdate que solo puedes mandar hasta 200 mil pesos.',
           autoAdvanceOnSpeechEnd: false
         },
         {
           target: '#groupGlosaAndContinue',
-          title: 'Paso 2: Nota opcional y Revisar datos',
-          message: '¿Quieres dejar una nota? (No es obligatorio, puedes dejarlo en blanco). Cuando estés listo, toca Revisar datos.',
-          speech: '¿Quieres dejar una nota? (No es obligatorio, puedes dejarlo en blanco). Cuando estés listo, toca el botón verde Revisar datos que está más abajo.',
+          title: 'Paso 2: Mensajito opcional y revisar',
+          message: '¿Quieres dejar un mensajito? (No es obligatorio, lo puedes dejar en blanco). Cuando estés listo, toca Revisar datos.',
+          speech: '¿Quieres dejar un mensajito? No es obligatorio, lo puedes dejar en blanco. Cuando estés listo, toca el botón verde Revisar datos que está más abajito.',
           noBlur: true,
           autoAdvanceOnSpeechEnd: false
         }
@@ -1032,9 +1032,9 @@ class InterfazPuente {
       return [
         {
           target: '#btnConfirmSummary',
-          title: 'Revisión tranquila de datos',
-          message: 'Revisa tranquilo los datos antes de continuar. Tienes todo el tiempo que necesites. Cuando hayas verificado todo, toca el botón ingresar clave. Si no es correcto, toca el botón de rojo Cancelar y revisar que está más abajo.',
-          speech: 'Revisa tranquilo los datos antes de continuar. Tienes todo el tiempo que necesites. Cuando hayas verificado todo, toca el botón ingresar clave. Si no es correcto, toca el botón de rojo Cancelar y revisar que está más abajo.',
+          title: 'Revisa tranquilo los datos',
+          message: 'Revisa tranquilo los datos antes de seguir. Tienes todo el tiempo del mundo. Cuando esté todo bien, toca el botón ingresar clave. Si algo no calza, toca el botón rojo Cancelar y revisar que está más abajito.',
+          speech: 'Revisa tranquilo los datos antes de seguir. Tienes todo el tiempo del mundo. Cuando esté todo bien, toca el botón ingresar clave. Si algo no calza, toca el botón rojo Cancelar y revisar que está más abajito.',
           hideCard: true,
           noBlur: true,
           autoAdvanceOnSpeechEnd: false
@@ -1044,9 +1044,9 @@ class InterfazPuente {
       return [
         {
           target: '#btnContinueFromSuccess',
-          title: '¡Transferencia Exitosa!',
-          message: 'Tu dinero ya fue enviado. Toca este botón para ver el comprobante detallado.',
-          speech: 'Tu dinero ya fue enviado. Toca Continuar para ver tu comprobante.',
+          title: '¡Listo, plata enviada!',
+          message: 'Ya mandaste la plata. Toca este botón para ver tu comprobante.',
+          speech: 'Ya mandaste la plata. Toca Continuar para ver tu comprobante.',
           noBlur: true,
           autoAdvanceOnSpeechEnd: false
         }
@@ -1056,8 +1056,8 @@ class InterfazPuente {
         {
           target: '#btnShareReceipt',
           title: 'Compartir comprobante',
-          message: 'Para compartir el comprobante por WhatsApp, toca este botón.',
-          speech: '¡Transferencia Exitosa! Tu dinero fue enviado. Para compartir el comprobante por WhatsApp, haz click en el botón Compartir comprobante.',
+          message: 'Si quieres mandar el comprobante por WhatsApp, toca este botón.',
+          speech: '¡Listo, ya mandaste la plata! Si quieres mandar el comprobante por WhatsApp, toca el botón Compartir comprobante.',
           noBlur: true,
           autoAdvanceOnSpeechEnd: true,
           delayAfterSpeech: 2000
@@ -1065,8 +1065,8 @@ class InterfazPuente {
         {
           target: '#btnExitToHome',
           title: 'Volver al inicio',
-          message: 'Toca este botón verde cuando hayas terminado para regresar a la pantalla principal de tu CuentaRUT.',
-          speech: 'Cuando hayas terminado, toca Volver al inicio para regresar a tu CuentaRUT.',
+          message: 'Toca este botón cuando termines para volver a la pantalla principal de tu CuentaRUT.',
+          speech: 'Cuando termines, toca Volver al inicio para regresar a tu CuentaRUT.',
           noBlur: true,
           autoAdvanceOnSpeechEnd: false
         }
@@ -1306,7 +1306,7 @@ class InterfazPuente {
     }
     this.updateLanguageWidgetBadge();
     if (announce && window.puenteSpeech) {
-      window.puenteSpeech.speak(this.semanticMode ? 'Modo lenguaje simple activado.' : 'Modo lenguaje simple desactivado.');
+      window.puenteSpeech.speak(this.semanticMode ? 'Lenguaje simple activado.' : 'Lenguaje simple apagado.');
     }
   }
 
@@ -1322,20 +1322,20 @@ class InterfazPuente {
       : `${formattedBalance.replace('$', '')} pesos`;
 
     const balanceVisual = isHidden
-      ? 'tu dinero disponible (actualmente oculto)'
-      : `tu dinero disponible (${formattedBalance})`;
+      ? 'tu plata disponible (que está tapada ahora)'
+      : `tu plata disponible (${formattedBalance})`;
     const balanceSpeech = isHidden
-      ? 'tu dinero disponible, que actualmente está oculto'
-      : `tu dinero disponible de ${speechBalance}`;
+      ? 'tu plata disponible, que ahora está tapada'
+      : `tu plata disponible de ${speechBalance}`;
 
-    const endingInstructionVisual = 'Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo "Quiero transferir dinero" que está debajo de tu saldo.';
-    const endingInstructionSpeech = 'Si quieres transferir dinero con ayuda paso a paso, haz clic en el botón naranjo Quiero transferir dinero que está debajo de tu saldo.';
+    const endingInstructionVisual = 'Si quieres mandar plata con ayuda paso a paso, toca el botón naranjo "Quiero transferir dinero" que está justo debajo de tu saldo.';
+    const endingInstructionSpeech = 'Si quieres mandar plata con ayuda paso a paso, toca el botón naranjo Quiero transferir dinero que está justo debajo de tu saldo.';
 
     return {
-      title: 'Resumen del menú principal',
-      subtitle: 'Lo que ves en tu pantalla de inicio',
-      meaning: `Estás en el menú principal de tu CuentaRUT. Arriba ves ${balanceVisual}, el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. ${endingInstructionVisual}`,
-      speech: `Estás en el menú principal de tu CuentaRUT. Arriba ves ${balanceSpeech}, el botón del ojo para ocultarlo o mostrarlo, y las opciones Movimientos y Cartolas. Más abajo encontrarás tus tarjetas, tu sección de ahorro, pagos, recargas y el menú inferior. ${endingInstructionSpeech}`,
+      title: 'Resumen de la pantalla principal',
+      subtitle: 'Lo que ves aquí al entrar',
+      meaning: `Estás en la pantalla principal de tu CuentaRUT. Arriba ves ${balanceVisual}, el botón del ojo para taparla o mostrarla, y las opciones Movimientos y Cartolas. Más abajito están tus tarjetas, tu ahorro, pagos, recargas y el menú de abajo. ${endingInstructionVisual}`,
+      speech: `Estás en la pantalla principal de tu CuentaRUT. Arriba ves ${balanceSpeech}, el botón del ojo para taparla o mostrarla, y las opciones Movimientos y Cartolas. Más abajito están tus tarjetas, tu ahorro, pagos, recargas y el menú de abajo. ${endingInstructionSpeech}`,
       example: ''
     };
   }
@@ -1561,9 +1561,9 @@ class InterfazPuente {
                          text.includes('dinero');
 
       if (isTransfer) {
-        showVoiceFeedback(`✓ Entendido: "${rawText}". Iniciando tutorial...`);
+        showVoiceFeedback(`✓ ¡Entendido!: "${rawText}". Vamos paso a paso...`);
         if (window.puenteSpeech) {
-          window.puenteSpeech.speak('Entendido. Te guiaremos paso a paso para hacer tu transferencia.', () => {
+          window.puenteSpeech.speak('¡Entendido! Te vamos a ir guiando paso a paso para mandar la plata.', () => {
             setTimeout(() => {
               this.handleHomeHelpTransfer();
             }, 300);
@@ -1574,16 +1574,16 @@ class InterfazPuente {
           }, 850);
         }
       } else {
-        showVoiceFeedback(`Detectamos: "${rawText}". Puedes decir "Quiero transferir" o tocar el botón arriba.`, true);
+        showVoiceFeedback(`Escuchamos: "${rawText}". Puedes decir "Quiero mandar plata" o tocar el botón de arriba.`, true);
         if (window.puenteSpeech) {
-          window.puenteSpeech.speak('Para transferir, di Quiero transferir o toca el botón de transferir dinero.');
+          window.puenteSpeech.speak('Para mandar plata, di Quiero transferir o toca el botón de arriba.');
         }
       }
     };
 
     const runSimulatedVoice = () => {
       btnVoice.classList.add('listening');
-      showVoiceFeedback('🎙️ Te estoy escuchando... Di lo que quieres hacer');
+      showVoiceFeedback('🎙️ Te estoy escuchando... di lo que quieres hacer');
       if (window.puenteListening && window.puenteListening.show) window.puenteListening.show();
       setTimeout(() => {
         if (window.puenteListening && window.puenteListening.hide) window.puenteListening.hide();
@@ -1614,7 +1614,7 @@ class InterfazPuente {
           this.homeRecognition = recognition;
 
           btnVoice.classList.add('listening');
-          showVoiceFeedback('🎙️ Te estoy escuchando... Di lo que quieres hacer');
+          showVoiceFeedback('🎙️ Te estoy escuchando... di lo que quieres hacer');
           if (window.puenteListening && window.puenteListening.show) window.puenteListening.show();
 
           recognition.onresult = (event) => {
@@ -1626,7 +1626,7 @@ class InterfazPuente {
           recognition.onerror = (err) => {
             if (window.puenteListening && window.puenteListening.hide) window.puenteListening.hide();
             console.warn('SpeechRecognition error:', err);
-            showVoiceFeedback('No pudimos escuchar con claridad. Toca el botón "Transferir dinero" o intenta de nuevo.', true);
+            showVoiceFeedback('No se escuchó bien. Toca el botón "Transferir dinero" o prueba de nuevo.', true);
           };
 
           recognition.onend = () => {
@@ -1649,6 +1649,19 @@ class InterfazPuente {
 
   /* ================= CONEXIONES DE EVENTOS ================= */
   setupEventListeners() {
+    // Botón Modo Ayuda completo en pantalla principal
+    const btnToggleFullHelpMode = document.getElementById('btnToggleFullHelpMode');
+    if (btnToggleFullHelpMode) {
+      btnToggleFullHelpMode.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextState = !this.enabled;
+        this.setBridgeEnabled(nextState);
+        if (window.puenteSpeech) {
+          window.puenteSpeech.speak(nextState ? 'Modo ayuda activado.' : 'Modo ayuda apagado.');
+        }
+      });
+    }
+
     // Diálogo de inicio "¿Qué quieres hacer?"
     if (this.btnHomeHelpTransfer) {
       this.btnHomeHelpTransfer.addEventListener('click', (e) => {
@@ -1808,7 +1821,7 @@ class InterfazPuente {
         e.stopPropagation();
         const steps = this.getGuideSteps();
         const step = (steps && steps.length > 1) ? steps[1] : null;
-        const speechText = (step && step.speech) ? step.speech : '... o toca a alguna persona que ya tengas guardada aquí.';
+        const speechText = (step && step.speech) ? step.speech : '... o toca a alguien que ya tengas guardado aquí abajo.';
         if (speechText && window.puenteSpeech) {
           window.puenteSpeech.speak(speechText);
         }
@@ -1830,7 +1843,7 @@ class InterfazPuente {
         e.stopPropagation();
         const steps = this.getGuideSteps();
         const step = (steps && steps.length > 0) ? steps[0] : null;
-        const speechText = (step && step.speech) ? step.speech : 'Escribe el RUT de la persona o toca Dictar. Al terminar, toca Continuar.';
+        const speechText = (step && step.speech) ? step.speech : 'Anota el RUT de la persona o toca Dictar. Cuando termines, toca Continuar.';
         if (speechText && window.puenteSpeech) {
           window.puenteSpeech.speak(speechText);
         }
@@ -2023,8 +2036,8 @@ class InterfazPuente {
             if (numGroup) {
               this.positionSpotlightCard(numGroup);
             }
-            if (this.spotlightTitle) this.spotlightTitle.textContent = 'Número de cuenta completado';
-            if (this.spotlightText) this.spotlightText.textContent = 'El número de cuenta ya se rellenó automáticamente con el RUT.';
+            if (this.spotlightTitle) this.spotlightTitle.textContent = 'Número de cuenta listo';
+            if (this.spotlightText) this.spotlightText.textContent = 'El número de cuenta se llenó solito con el RUT.';
 
             const advanceToListo = () => {
               setTimeout(() => {
@@ -2035,7 +2048,7 @@ class InterfazPuente {
             };
 
             if (window.puenteSpeech) {
-              window.puenteSpeech.speak('El número de cuenta ya se rellenó automáticamente con el RUT.', () => {
+              window.puenteSpeech.speak('El número de cuenta se llenó solito con el RUT.', () => {
                 advanceToListo();
               });
             } else {
@@ -2171,13 +2184,26 @@ class InterfazPuente {
   setBridgeEnabled(enabled) {
     this.enabled = enabled;
     this.updateFabVisibility();
+    const btnHomeHelp = document.getElementById('btnToggleFullHelpMode');
+    const statusHomeHelp = document.getElementById('homeHelpModeStatus');
+    if (btnHomeHelp) {
+      btnHomeHelp.classList.toggle('is-active', Boolean(enabled));
+      btnHomeHelp.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    }
+    if (statusHomeHelp) {
+      statusHomeHelp.textContent = enabled ? 'Activado' : 'Apagado';
+    }
+    const facSwitch = document.getElementById('facSwitchBridge');
+    if (facSwitch) {
+      facSwitch.checked = Boolean(enabled);
+    }
     if (!enabled) {
       this.clearSpotlight();
       this.closeSheet();
       this.dismissInactivityOffer();
-      this.toggleSemanticMode(false);
+      this.toggleSemanticMode(false, false);
     } else {
-      this.toggleSemanticMode(true);
+      this.toggleSemanticMode(true, false);
     }
   }
 
