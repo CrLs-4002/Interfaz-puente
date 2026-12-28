@@ -1215,7 +1215,7 @@ class AppRouter {
       }
       if (window.puenteSpeech) {
         setTimeout(() => {
-          window.puenteSpeech.speak('Anota tu clave de 6 números y luego al botón de Listo para enviar el dinero.');
+          window.puenteSpeech.speak('Ingresa tu clave de 6 números y luego toca el botón de Listo para enviar el dinero.');
         }, 300);
       }
     }
@@ -1276,7 +1276,7 @@ class AppRouter {
       : 'Rosa Pérez Sepúlveda';
 
     if (msgEl) {
-      msgEl.innerHTML = `Listo haz enviado <strong>${amtStr}</strong> a <strong>${destName}</strong>`;
+      msgEl.innerHTML = `Listo, has enviado <strong>${amtStr}</strong> a <strong>${destName}</strong>`;
     }
     // La pantalla NO se lee automáticamente; la lectura es opcional mediante el botón "Escuchar".
   }

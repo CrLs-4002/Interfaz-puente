@@ -3651,6 +3651,68 @@ svg {
   flex-shrink: 0;
 }
 
+/* Espacio reservado abajo para que el botón flotante de Ayuda nunca tape botones o texto */
+.scroll-area.form-step-container {
+  padding-bottom: 104px !important;
+}
+
+/* Botones táctiles mínimos de 44-48px para personas mayores */
+.btn-header-round {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+}
+
+.btn-toggle-eye,
+.btn-card-dots {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subetiquetas de 16px mínimo */
+.home-help-option-sub {
+  font-size: 16px !important;
+  line-height: 1.35;
+}
+
+/* Chip de monto seleccionado destacado */
+.amount-chip.is-selected,
+.chip-amount.is-selected {
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+  border-color: var(--navy) !important;
+}
+
+/* Placeholder más claro en campo RUT */
+#rutDisplayInput::placeholder,
+.rut-display-box::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Margen interno en etiqueta de RUT */
+.rut-field-label {
+  padding-left: 4px;
+}
+
+/* Línea fija de destinatario en pantalla de monto */
+.amount-recipient-banner {
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+
 
 
 
@@ -4153,7 +4215,7 @@ svg {
               </label>
               <div class="recipient-search-input-wrap">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" class="recipient-search-input" id="recipientSearchInput" placeholder="Buscar por nombre o RUT...">
+                <input type="text" class="recipient-search-input" id="recipientSearchInput" placeholder="Nombre o RUT...">
                 <button type="button" class="btn-voice-dictate" id="btnVoiceDictateSearch" data-target="recipientSearchInput" data-field-type="search" aria-label="Dictar búsqueda por voz" title="Dictar búsqueda por voz">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                   <span>Dictar</span>
@@ -4212,10 +4274,10 @@ svg {
                     </div>
                     <div class="contact-accounts-list">
                       <!-- Cuenta 1 -->
-                      <div class="contact-account-item" role="button" tabindex="0" data-account-alias="Alejandro" data-person-name="Alejandro Santander" data-bank="Banco Santander-chile" data-account-type="Cuenta Corriente" data-account-num="90474154" data-rut="17.432.189-5">
+                      <div class="contact-account-item" role="button" tabindex="0" data-account-alias="Alejandro" data-person-name="Alejandro Santander" data-bank="Banco Santander" data-account-type="Cuenta Corriente" data-account-num="90474154" data-rut="17.432.189-5">
                         <div class="account-item-info">
                           <div class="account-item-alias">Alejandro</div>
-                          <div class="account-item-bank">Banco Santander-chile</div>
+                          <div class="account-item-bank">Banco Santander</div>
                           <div class="account-item-number">Cuenta Corriente 90474154</div>
                         </div>
                         <button type="button" class="btn-account-dots" aria-label="Opciones de cuenta" title="Opciones">
@@ -4297,10 +4359,10 @@ svg {
                       </div>
 
                       <!-- Cuenta 2 -->
-                      <div class="contact-account-item" role="button" tabindex="0" data-account-alias="Agustín Santander" data-person-name="Agustín Araya López" data-bank="Banco Santander-chile" data-account-type="Cuenta Corriente" data-account-num="91614502" data-rut="20.745.820-8">
+                      <div class="contact-account-item" role="button" tabindex="0" data-account-alias="Agustín Santander" data-person-name="Agustín Araya López" data-bank="Banco Santander" data-account-type="Cuenta Corriente" data-account-num="91614502" data-rut="20.745.820-8">
                         <div class="account-item-info">
                           <div class="account-item-alias">Agustín Santander</div>
-                          <div class="account-item-bank">Banco Santander-chile</div>
+                          <div class="account-item-bank">Banco Santander</div>
                           <div class="account-item-number">Cuenta Corriente 91614502</div>
                         </div>
                         <button type="button" class="btn-account-dots" aria-label="Opciones de cuenta" title="Opciones">
@@ -4455,7 +4517,7 @@ svg {
             </button>
             <h1>
               <span class="term-technical">Nuevo destinatario</span>
-              <span class="term-simplified">Anotar los datos de quien recibe</span>
+              <span class="term-simplified">Escribir los datos de quien recibe</span>
             </h1>
           </header>
 
@@ -4466,7 +4528,7 @@ svg {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
               <span style="font-weight:900;color:var(--navy);font-size:16px">
                 <span class="term-technical">NUEVO DESTINATARIO</span>
-                <span class="term-simplified">TRANSFERIR A OTRA PERSONA</span>
+                <span class="term-simplified">Transferir a otra persona</span>
               </span>
               <button type="button" class="semantic-translation-badge" onclick="window.interfazPuente.showTermExplanation('inscribir_destinatario')" title="¿Qué significa Inscribir destinatario?" aria-label="Significado de Inscribir destinatario">Ayuda</button>
             </div>
@@ -4865,7 +4927,7 @@ svg {
 
               <!-- Autorización traducida a lenguaje claro (Hallazgo E6) -->
               <div style="margin-top:16px">
-                <span style="display:block;font-size:16px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Autorizar transferencia con:</span>
+                <span style="display:block;font-size:16px;font-weight:900;color:var(--muted);letter-spacing:0.2px;margin-bottom:10px">Autorizar transferencia con:</span>
                 <div class="safe-summary-actions">
                   <button type="button" class="btn-confirm-send" id="btnConfirmSummary" style="font-size:17px">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zM9 7a3 3 0 0 1 6 0v3H9V7z"/></svg>
@@ -4899,7 +4961,7 @@ svg {
               <h1 class="success-screen-heading">¡Transferencia exitosa!</h1>
 
               <p class="success-screen-message" id="transferSuccessMessage">
-                Listo haz enviado $15.000 a Rosa Pérez Sepúlveda
+                Listo, has enviado $15.000 a Rosa Pérez Sepúlveda
               </p>
 
               <!-- Botón opcional de Escuchar por voz -->
@@ -4993,19 +5055,21 @@ svg {
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
             <h2 style="font-size:20px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:10px;margin:0">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>Anota tu clave de 6 números</span>
+              <span>Ingresa tu clave de 6 números</span>
             </h2>
-            <button type="button" class="btn-speak-section" data-speak="Anota tu clave de 6 números y luego al botón de Listo para enviar el dinero." aria-label="Escuchar instrucciones de clave" title="Escuchar">
+            <button type="button" class="btn-speak-section" data-speak="Ingresa tu clave de 6 números y luego toca el botón de Listo para enviar el dinero." aria-label="Escuchar instrucciones de clave" title="Escuchar">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Escuchar</span>
             </button>
           </div>
           <p style="font-size:16px;color:var(--muted);margin-bottom:10px">
-            Anota tu clave de 6 números y luego al botón de "Listo" para enviar el dinero.
+            Ingresa tu clave de 6 números y luego toca el botón de "Listo" para enviar el dinero.
           </p>
 
           <!-- Aviso pedagógico -->
           <div class="security-pedagogic-warning" style="margin-bottom:12px;padding:10px 12px;font-size:16px">
-            🛡️ <strong>Simulación pedagógica:</strong> Puedes escribir cualquier clave de 6 números para autorizar.
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px;margin-right:4px" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <strong>Simulación pedagógica:</strong> Puedes escribir cualquier clave de 6 números para autorizar.
           </div>
 
           <!-- Casillas de 6 dígitos -->
@@ -5097,7 +5161,7 @@ svg {
             </div>
             <div class="home-help-option-info">
               <span class="home-help-option-title">Persona nueva</span>
-              <span class="home-help-option-sub">Anotar los datos de alguien que no está guardado</span>
+              <span class="home-help-option-sub">Escribir los datos de alguien que no está guardado</span>
             </div>
             <div class="home-help-option-arrow">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -9620,7 +9684,7 @@ class AppRouter {
       }
       if (window.puenteSpeech) {
         setTimeout(() => {
-          window.puenteSpeech.speak('Anota tu clave de 6 números y luego al botón de Listo para enviar el dinero.');
+          window.puenteSpeech.speak('Ingresa tu clave de 6 números y luego toca el botón de Listo para enviar el dinero.');
         }, 300);
       }
     }
@@ -9681,7 +9745,7 @@ class AppRouter {
       : 'Rosa Pérez Sepúlveda';
 
     if (msgEl) {
-      msgEl.innerHTML = `Listo haz enviado <strong>${amtStr}</strong> a <strong>${destName}</strong>`;
+      msgEl.innerHTML = `Listo, has enviado <strong>${amtStr}</strong> a <strong>${destName}</strong>`;
     }
     // La pantalla NO se lee automáticamente; la lectura es opcional mediante el botón "Escuchar".
   }

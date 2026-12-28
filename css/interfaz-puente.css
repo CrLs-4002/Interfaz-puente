@@ -1713,4 +1713,66 @@ svg {
   flex-shrink: 0;
 }
 
+/* Espacio reservado abajo para que el botón flotante de Ayuda nunca tape botones o texto */
+.scroll-area.form-step-container {
+  padding-bottom: 104px !important;
+}
+
+/* Botones táctiles mínimos de 44-48px para personas mayores */
+.btn-header-round {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+}
+
+.btn-toggle-eye,
+.btn-card-dots {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subetiquetas de 16px mínimo */
+.home-help-option-sub {
+  font-size: 16px !important;
+  line-height: 1.35;
+}
+
+/* Chip de monto seleccionado destacado */
+.amount-chip.is-selected,
+.chip-amount.is-selected {
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+  border-color: var(--navy) !important;
+}
+
+/* Placeholder más claro en campo RUT */
+#rutDisplayInput::placeholder,
+.rut-display-box::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Margen interno en etiqueta de RUT */
+.rut-field-label {
+  padding-left: 4px;
+}
+
+/* Línea fija de destinatario en pantalla de monto */
+.amount-recipient-banner {
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+
 
