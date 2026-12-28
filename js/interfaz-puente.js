@@ -834,6 +834,7 @@ class InterfazPuente {
 
   /* Reabre el paso del tutorial que fue cerrado */
   reopenTutorialStep() {
+    if (!this.enabled) return;
     this.stepWasDismissed = false;
     this.isTutorialActive = true;
     this.updateFabVisibility();
@@ -842,6 +843,10 @@ class InterfazPuente {
 
   /* Flujo interactivo paso a paso para completar la transferencia */
   startStepByStepGuide() {
+    if (!this.enabled) {
+      this.clearSpotlight();
+      return;
+    }
     this.stepExecutionToken = (this.stepExecutionToken || 0) + 1;
     this.stepWasDismissed = false;
     if (this.autoAdvanceTimer) {
@@ -862,6 +867,10 @@ class InterfazPuente {
   }
 
   handleViewChange(viewName) {
+    if (!this.enabled) {
+      this.clearSpotlight(viewName);
+      return;
+    }
     this.stepExecutionToken = (this.stepExecutionToken || 0) + 1;
     this.stepWasDismissed = false;
     this.updateFabVisibility(viewName);
@@ -1076,6 +1085,10 @@ class InterfazPuente {
   }
 
   executeCurrentStep() {
+    if (!this.enabled) {
+      this.clearSpotlight();
+      return;
+    }
     const steps = this.getGuideSteps();
     if (!steps || !steps.length) return;
 
