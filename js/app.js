@@ -153,16 +153,72 @@ class AppRouter {
     const navTransfer = document.getElementById('navBtnTransfer');
 
     const startTransferFlow = () => {
-      // Activar modo tutorial para acompañar al usuario paso a paso
-      if (window.interfazPuente) {
-        window.interfazPuente.isTutorialActive = true;
-      }
       // Inyección de error si está activada
       this.transferState.amount = this.errorInjection ? 500000 : 0;
       const amountInput = document.getElementById('inputAmount');
       if (amountInput) amountInput.value = this.formatCLP(this.transferState.amount);
-      this.goTo('recipient');
+
+      const bridge = window.interfazPuente;
+      if (!bridge || !bridge.enabled) {
+        if (bridge) bridge.isTutorialActive = false;
+        this.goTo('recipient');
+        return;
+      }
+
+      const choiceModal = document.getElementById('transferChoiceModalOverlay');
+      if (choiceModal) {
+        choiceModal.classList.add('active');
+        if (window.puenteSpeech) {
+          window.puenteSpeech.speak('Primero, ¿es para alguien nuevo? o ¿para alguien que ya tienes guardado?');
+        }
+      } else {
+        bridge.isTutorialActive = true;
+        this.goTo('recipient');
+      }
     };
+
+    const choiceModal = document.getElementById('transferChoiceModalOverlay');
+    const btnChoiceNew = document.getElementById('btnChoiceNewRecipient');
+    const btnChoiceSaved = document.getElementById('btnChoiceSavedRecipient');
+    const btnCloseChoice = document.getElementById('btnCloseTransferChoice');
+    const btnListenChoice = document.getElementById('btnListenTransferChoice');
+
+    const closeChoiceModal = () => {
+      if (choiceModal) choiceModal.classList.remove('active');
+    };
+
+    if (btnChoiceNew) {
+      btnChoiceNew.addEventListener('click', () => {
+        closeChoiceModal();
+        if (window.interfazPuente) window.interfazPuente.isTutorialActive = true;
+        const btnGoNew = document.getElementById('btnGoToNewRecipientScreen');
+        if (btnGoNew) btnGoNew.click();
+        else this.goTo('new-recipient');
+      });
+    }
+
+    if (btnChoiceSaved) {
+      btnChoiceSaved.addEventListener('click', () => {
+        closeChoiceModal();
+        if (window.interfazPuente) window.interfazPuente.isTutorialActive = true;
+        this.goTo('recipient');
+      });
+    }
+
+    if (btnCloseChoice) {
+      btnCloseChoice.addEventListener('click', () => {
+        closeChoiceModal();
+        if (window.puenteSpeech) window.puenteSpeech.stop();
+      });
+    }
+
+    if (btnListenChoice) {
+      btnListenChoice.addEventListener('click', () => {
+        if (window.puenteSpeech) {
+          window.puenteSpeech.speak('Primero, ¿es para alguien nuevo? o ¿para alguien que ya tienes guardado?');
+        }
+      });
+    }
 
     if (btnStart) btnStart.addEventListener('click', startTransferFlow);
     if (btnQuick) btnQuick.addEventListener('click', startTransferFlow);
@@ -298,13 +354,7 @@ class AppRouter {
       });
     }
 
-    if (btnCancelAddRecipientRut) {
-      btnCancelAddRecipientRut.addEventListener('click', () => {
-        if (window.interfazPuente) window.interfazPuente.syncRutButtonLocation(false);
-        this.transferState.isNewRecipient = false;
-        this.goTo('recipient');
-      });
-    }
+    // Cancelar RUT se maneja abajo limpiando el campo sin salir de la pantalla
 
     // Buscador superior "¿A quién le quieres transferir?"
     const searchInput = document.getElementById('recipientSearchInput');
@@ -404,9 +454,74 @@ class AppRouter {
         if (stepRut) stepRut.classList.add('hidden');
         if (stepDetails) {
           stepDetails.classList.remove('hidden');
-          const nameInput = document.getElementById('newRecipientName');
-          if (nameInput) nameInput.focus();
         }
+        // Verificar si el RUT ya corresponde a una persona guardada
+        const normalizeRut = (str) => (str || '').replace(/[^0-9kK]/g, '').toUpperCase();
+        const enteredRutClean = normalizeRut(rutVal);
+        let matchedContact = null;
+        if (enteredRutClean) {
+          const savedItems = document.querySelectorAll('.contact-account-item');
+          savedItems.forEach(item => {
+            if (!matchedContact && normalizeRut(item.getAttribute('data-rut')) === enteredRutClean) {
+              matchedContact = {
+                name: item.getAttribute('data-person-name') || '',
+                bank: item.getAttribute('data-bank') || '',
+                accountType: item.getAttribute('data-account-type') || '',
+                accountNum: item.getAttribute('data-account-num') || ''
+              };
+            }
+          });
+        }
+
+        const nameInput = document.getElementById('newRecipientName');
+
+        if (matchedContact) {
+          if (nameInput) nameInput.value = matchedContact.name;
+          if (numInput) numInput.value = matchedContact.accountNum;
+
+          let matchedBankPill = false;
+          bankPills.forEach(p => {
+            if (p.getAttribute('data-bank') === matchedContact.bank) {
+              p.classList.add('selected');
+              matchedBankPill = true;
+            } else {
+              p.classList.remove('selected');
+            }
+          });
+          if (bankSelect) bankSelect.value = matchedContact.bank;
+          if (!matchedBankPill && matchedContact.bank) {
+            const otherPill = document.getElementById('btnBankOtherOption');
+            if (otherPill) otherPill.classList.add('selected');
+            if (otherBankWrap) otherBankWrap.classList.remove('hidden');
+          } else if (otherBankWrap) {
+            otherBankWrap.classList.add('hidden');
+          }
+
+          accountTypePills.forEach(p => {
+            if (p.getAttribute('data-type') === matchedContact.accountType) {
+              p.classList.add('selected');
+            } else {
+              p.classList.remove('selected');
+            }
+          });
+          if (hiddenAccountTypeInput) hiddenAccountTypeInput.value = matchedContact.accountType;
+
+          if (window.interfazPuente) {
+            if (window.interfazPuente.isTutorialActive) {
+              window.interfazPuente.goToStepByTarget('#btnContinueRecipient');
+              setTimeout(() => {
+                if (window.puenteSpeech) {
+                  window.puenteSpeech.speak('Esta persona ya estaba guardada así que haz click en el botón verde continuar');
+                }
+              }, 380);
+            } else {
+              window.interfazPuente.updateFabVisibility('new-recipient');
+            }
+          }
+          return;
+        }
+
+        if (nameInput) nameInput.focus();
 
         // El usuario elige banco y tipo de cuenta; número se autocompleta solo si elige CuentaRut
         if (numInput) numInput.value = '';
@@ -675,10 +790,10 @@ class AppRouter {
         const bankName = bankSelect.value;
         const accountType = typeSelect.value;
 
-        // Si no ha confirmado aún el resumen por voz
-        if (!this._recipientConfirmed) {
-          const summarySpeech = `La persona es ${personName}, su banco es ${bankName} y su tipo de cuenta es ${accountType}, si es correcto toca el botón verde "Listo" para seguir.`;
-          const summaryMsg = `La persona es ${personName}, su banco es ${bankName} y su tipo de cuenta es ${accountType}. Si es correcto, toca el botón verde "Listo" para seguir.`;
+        // Si el modo ayuda está activado y no ha confirmado aún el resumen por voz
+        if (window.interfazPuente && window.interfazPuente.enabled && !this._recipientConfirmed) {
+          const summarySpeech = `La persona es ${personName}, su banco es ${bankName} y su tipo de cuenta es ${accountType}, si es correcto toca el botón verde "Listo" para seguir. Si no es correcta la información haz click en el botón cancelar para anotar las cosas de nuevo.`;
+          const summaryMsg = `La persona es ${personName}, su banco es ${bankName} y su tipo de cuenta es ${accountType}. Si es correcto, toca el botón verde "Listo" para seguir. Si no es correcta la información haz click en el botón cancelar para anotar las cosas de nuevo.`;
 
           this._recipientConfirmed = true;
 
@@ -686,19 +801,17 @@ class AppRouter {
             btnContinueNew.classList.add('spotlight-active');
           }
 
-          if (window.interfazPuente) {
-            if (window.interfazPuente.isTutorialActive && window.interfazPuente.spotlightCard) {
-              const titleEl = document.getElementById('spotlightGuideTitle');
-              const textEl = document.getElementById('spotlightGuideText');
-              const voiceBtn = document.getElementById('btnSpotlightVoice');
-              if (titleEl) titleEl.textContent = 'Confirmar datos';
-              if (textEl) textEl.textContent = summaryMsg;
-              if (voiceBtn) voiceBtn.setAttribute('data-speech', summarySpeech);
-              window.interfazPuente.spotlightCard.classList.add('show');
-              if (btnContinueNew) window.interfazPuente.positionSpotlightCard(btnContinueNew);
-            } else if (window.interfazPuente.enabled && btnContinueNew) {
-              window.interfazPuente.activateSectionFocus(btnContinueNew, 'Listo');
-            }
+          if (window.interfazPuente.isTutorialActive && window.interfazPuente.spotlightCard) {
+            const titleEl = document.getElementById('spotlightGuideTitle');
+            const textEl = document.getElementById('spotlightGuideText');
+            const voiceBtn = document.getElementById('btnSpotlightVoice');
+            if (titleEl) titleEl.textContent = 'Confirmar datos';
+            if (textEl) textEl.textContent = summaryMsg;
+            if (voiceBtn) voiceBtn.setAttribute('data-speech', summarySpeech);
+            window.interfazPuente.spotlightCard.classList.add('show');
+            if (btnContinueNew) window.interfazPuente.positionSpotlightCard(btnContinueNew);
+          } else if (btnContinueNew) {
+            window.interfazPuente.activateSectionFocus(btnContinueNew, 'Listo');
           }
 
           if (window.puenteSpeech) {
@@ -726,7 +839,7 @@ class AppRouter {
     if (btnContinueSaved) btnContinueSaved.addEventListener('click', handleContinueAction);
     if (btnContinueNew) btnContinueNew.addEventListener('click', handleContinueAction);
 
-    // Botones Cancelar (vuelven a la lista de guardados o al home)
+    // Botones Cancelar: limpian el formulario y repiten el paso a paso en la misma pantalla
     const btnCancelSaved = document.getElementById('btnCancelRecipientSaved');
     const btnCancelRut = document.getElementById('btnCancelAddRecipientRut');
     const btnCancelForm = document.getElementById('btnCancelAddRecipientForm');
@@ -736,14 +849,40 @@ class AppRouter {
       this.goTo('home');
     });
     if (btnCancelRut) btnCancelRut.addEventListener('click', () => {
-      this.transferState.isNewRecipient = false;
-      this._recipientConfirmed = false;
-      this.goTo('recipient');
+      if (newRecipientRutInput) newRecipientRutInput.value = '';
+      updateRutNextButtonState();
+      const rutErrorBox = document.getElementById('rutErrorBox');
+      if (rutErrorBox) {
+        rutErrorBox.textContent = '';
+        rutErrorBox.classList.remove('show');
+      }
+      if (window.interfazPuente && window.interfazPuente.isTutorialActive) {
+        window.interfazPuente.currentStepIndex = 0;
+        window.interfazPuente.executeCurrentStep();
+      }
     });
     if (btnCancelForm) btnCancelForm.addEventListener('click', () => {
-      this.transferState.isNewRecipient = false;
       this._recipientConfirmed = false;
-      this.goTo('recipient');
+      const nameInputEl = document.getElementById('newRecipientName');
+      const emailInputEl = document.getElementById('newRecipientEmail');
+      const errBox = document.getElementById('newRecipientErrorBox');
+      if (nameInputEl) nameInputEl.value = '';
+      if (numInput) numInput.value = '';
+      if (emailInputEl) emailInputEl.value = '';
+      bankPills.forEach(p => p.classList.remove('selected'));
+      if (bankSelect) bankSelect.value = '';
+      if (otherBankWrap) otherBankWrap.classList.add('hidden');
+      accountTypePills.forEach(p => p.classList.remove('selected'));
+      if (hiddenAccountTypeInput) hiddenAccountTypeInput.value = '';
+      if (errBox) {
+        errBox.textContent = '';
+        errBox.classList.remove('show');
+      }
+      if (btnContinueNew) btnContinueNew.classList.remove('spotlight-active');
+      if (window.interfazPuente && window.interfazPuente.isTutorialActive) {
+        window.interfazPuente.currentStepIndex = 0;
+        window.interfazPuente.executeCurrentStep();
+      }
     });
   }
 
@@ -812,11 +951,28 @@ class AppRouter {
       });
     });
 
-    // Botón Cancelar en monto (vuelve a la pantalla de destinatarios)
+    // Botón Cancelar en monto: borra lo digitado para volver a hacerlo sin salir de la pantalla
     const btnCancelAmount = document.getElementById('btnCancelAmount');
     if (btnCancelAmount) {
       btnCancelAmount.addEventListener('click', () => {
-        this.goTo('recipient');
+        this.transferState.amount = 0;
+        this.transferState.glosa = '';
+        if (inputAmount) {
+          inputAmount.value = '$0';
+          inputAmount.classList.remove('has-error');
+        }
+        if (inputGlosa) {
+          inputGlosa.value = '';
+        }
+        if (amountErrorBox) {
+          amountErrorBox.textContent = '';
+          amountErrorBox.classList.add('hidden');
+          amountErrorBox.classList.remove('show');
+        }
+        if (window.interfazPuente && window.interfazPuente.isTutorialActive) {
+          window.interfazPuente.currentStepIndex = 0;
+          window.interfazPuente.executeCurrentStep();
+        }
       });
     }
 
