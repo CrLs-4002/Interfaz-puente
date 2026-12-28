@@ -3402,24 +3402,29 @@ button.spotlight-active *,
 
 .home-help-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 6px;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
 .home-help-title {
+  flex: 1;
+  min-width: 0;
   font-size: 22px;
   font-weight: 900;
   color: var(--navy);
   margin: 0;
+  line-height: 1.25;
   letter-spacing: -0.3px;
 }
 
 .btn-close-home-help {
+  flex-shrink: 0;
   background: #F1F5F9;
   border: none;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
